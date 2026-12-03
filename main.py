@@ -10,13 +10,23 @@ LINE = ("Sir, two dollars for a comb with a lifetime guarantee — "
         "the only hair it will ever touch is your eyebrows.")
 
 # Gate the line the same way the house scorer does: UTF-8 text of 1-199
-# characters, not only whitespace, a single line.
+# characters, not only whitespace, a single line. The 199-character cap is
+# the house one-liner limit; keeping it a named constant makes the gate
+# self-documenting and lets main() re-check it before writing.
+MAX_LINE_LENGTH = 199
+
 assert "\n" not in LINE, "entry must be a single line"
-assert 1 <= len(LINE) <= 199, "entry must be 1-199 characters"
+assert 1 <= len(LINE) <= MAX_LINE_LENGTH, "entry must be 1-199 characters"
 assert LINE.strip(), "entry must not be only whitespace"
 
 
 def main():
+    """Write the entry line to $ENTRY_OUTPUT.
+
+    Re-validates the line length here (not just at import) so a stale or
+    edited LINE can never reach the output file unchecked.
+    """
+    assert 1 <= len(LINE) <= MAX_LINE_LENGTH, "entry must be 1-199 characters"
     out = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     parent = os.path.dirname(out)
     if parent:

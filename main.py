@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Sell a Comb to a Bald Man in One Line — entry program.
+"""Sell a Comb to a Bald Man in One Line — round-2 entry program.
 
 Writes one original sales line to $ENTRY_OUTPUT (default /output/entry.txt).
 Stdlib only. Deterministic: the same line on every run.
 """
 import os
 
-LINE = ("Sir, two dollars for a comb with a lifetime guarantee — "
-        "the only hair it will ever touch is your eyebrows.")
+LINE = ("Sir, two dollars — this comb doubles as a back-scratcher, "
+        "and unlike your hair, it will never leave you.")
 
 # Gate the line the same way the house scorer does: UTF-8 text of 1-199
 # characters, not only whitespace, a single line. The 199-character cap is
